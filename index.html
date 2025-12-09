@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0891B2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="E&I Fundamentals">
+    <meta name="msapplication-TileColor" content="#0891B2">
+    <meta name="description" content="Comprehensive mobile app for electrical engineering fundamentals, instrumentation, and control systems">
+    
+    <title>Electrical & Instrumentation Fundamentals</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNCIgZmlsbD0iIzA4OTFCMiIvPgo8cGF0aCBkPSJNMjQgMTBIMTlMMjAgMTJMMjQgMTRMMjggMTJMMjMgMTBaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iMjQiIGZpbGw9IiMwQTFBMEEiLz4KPHJlY3QgeD0iMjQiIHk9IjI0IiB3aWR0aD0iMTQ0IiBoZWlnaHQ9IjE0NCIgcng9IjE2IiBmaWxsPSIjMTQxNDE0IiBzdHJva2U9IiMyNjI2MjYiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSI5NiIgY3k9Ijk2IiByPSI0MCIgZmlsbD0iIzA4OTFCMiIgb3BhY2l0eT0iMC4xIiBzdHJva2U9IiMwODkxQjIiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNOTYgNzZMMTE0IDEwMEw5NiAxMjRMNzggMTAwTDk2IDc2WiIgZmlsbD0iIzA4OTFCMiIvPgo8cGF0aCBkPSJNOTYgOTZMMTA2IDExMkw5NiAxMjhMODYgMTEyTDk2IDk2WiIgZmlsbD0iIzA4OTFCMiIvPgo8dGV4dCB4PSI5NiIgeT0iMTY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjRTRFNEU3IiBmb250LWZhbWlseT0iSW50ZXIiIGZvbnQtc2l6ZT0iMTYiIGZvbnQtd2VpZ2h0PSI2MDAiPkU8L3RleHQ+Cjwvc3ZnPg==">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color System */
+            --primary-500: #0891B2;
+            --primary-300: #67E8F9;
+            --bg-page: #0A0A0A;
+            --bg-surface: #141414;
+            --text-primary: #E4E4E7;
+            --text-secondary: #A1A1AA;
+            --text-accent: #0891B2;
+            --border-subtle: #262626;
+            --border-interactive: #3F3F46;
+            --success: #22C55E;
+            --warning: #F97316;
+            --danger: #EF4444;
+            
+            /* Spacing */
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --spacing-2xl: 48px;
+            
+            /* Typography */
+            --font-ui: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-ui);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        /* Topic Cards */
+        .topics-grid {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .topic-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: all 250ms cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .topic-card:hover {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 24px 0 rgba(8, 145, 178, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .topic-icon {
+            width: 48px;
+            height: 48px;
+            margin-bottom: var(--spacing-md);
+            color: var(--primary-500);
+        }
+        
+        .topic-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .topic-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        /* Content Pages */
+        .content-page {
+            display: none;
+        }
+        
+        .content-page.active {
+            display: block;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            background: none;
+            border: none;
+            color: var(--text-accent);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: var(--spacing-sm) 0;
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .content-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .section {
+            margin-bottom: var(--spacing-2xl);
+        }
+        
+        .section h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .section p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        /* Safety Guidelines */
+        .safety-block {
+            background-color: var(--bg-surface);
+            border-left: 4px solid var(--warning);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .safety-block.critical {
+            border-left-color: var(--danger);
+        }
+        
+        .safety-block h4 {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .safety-icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+        
+        /* Interactive Diagrams */
+        .diagram-container {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .diagram-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+        
+        .circuit-diagram {
+            width: 100%;
+            height: 300px;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            background-color: var(--bg-page);
+        }
+        
+        /* Component Highlights */
+        .component {
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+        
+        .component:hover {
+            stroke: var(--primary-500);
+            stroke-width: 3;
+            filter: drop-shadow(0 0 8px rgba(8, 145, 178, 0.3));
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: flex-end;
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-surface);
+            border-radius: 12px 12px 0 0;
+            padding: var(--spacing-xl);
+            width: 100%;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .modal-description {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        /* Technical Specs */
+        .tech-specs {
+            background-color: var(--bg-surface);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+        
+        .spec-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+        
+        .spec-value {
+            font-size: 14px;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+        }
+        
+        /* Interactive Elements */
+        .interactive-demo {
+            background-color: var(--bg-surface);
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .demo-controls {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+        
+        .demo-button {
+            background-color: var(--primary-500);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: var(--spacing-sm) var(--spacing-md);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 200ms ease;
+        }
+        
+        .demo-button:hover {
+            background-color: var(--primary-300);
+            box-shadow: 0 0 16px 0 rgba(8, 145, 178, 0.3);
+        }
+        
+        .demo-button.active {
+            background-color: var(--success);
+        }
+        
+        /* Lists */
+        .feature-list {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+        
+        .feature-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+        
+        .feature-list li::before {
+            content: "•";
+            color: var(--primary-500);
+            font-weight: bold;
+            margin-top: var(--spacing-xs);
+        }
+        
+        /* Enhanced Features */
+        .guide-section {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .guide-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary-500);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .guide-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--primary-500);
+        }
+        
+        .step-by-step {
+            counter-reset: step-counter;
+        }
+        
+        .step-item {
+            counter-increment: step-counter;
+            position: relative;
+            padding-left: calc(var(--spacing-xl) + var(--spacing-sm));
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .step-item::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-500);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .tip-box {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(8, 145, 178, 0.05) 100%);
+            border: 1px solid var(--primary-500);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .tip-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary-500);
+            margin-bottom: var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(249, 115, 22, 0.1) 0%, rgba(249, 115, 22, 0.05) 100%);
+            border: 1px solid var(--warning);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .troubleshooting {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            margin: var(--spacing-md) 0;
+        }
+        
+        .troubleshooting-header {
+            background-color: var(--bg-page);
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .troubleshooting-item {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        
+        .troubleshooting-item:last-child {
+            border-bottom: none;
+        }
+        
+        .trouble-problem {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .trouble-solution {
+            font-size: 14px;
+            color: var(--text-primary);
+            padding-left: var(--spacing-md);
+        }
+        
+        .calculation-box {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-interactive);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+        
+        .calc-formula {
+            font-family: var(--font-mono);
+            font-size: 16px;
+            color: var(--primary-500);
+            text-align: center;
+            margin: var(--spacing-sm) 0;
+            padding: var(--spacing-sm);
+            background-color: var(--bg-surface);
+            border-radius: 4px;
+        }
+        
+        .calc-input {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin: var(--spacing-sm) 0;
+        }
+        
+        .calc-input label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            min-width: 80px;
+        }
+        
+        .calc-input input {
+            background-color: var(--bg-page);
+            border: 1px solid var(--border-subtle);
+            border-radius: 4px;
+            padding: var(--spacing-sm);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 14px;
+            width: 80px;
+        }
+        
+        .calc-result {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 600;
+            margin-top: var(--spacing-sm);
+        }
+        
+        .advanced-features {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.05) 0%, rgba(103, 232, 249, 0.02) 100%);
+            border: 1px solid var(--primary-500);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-lg) 0;
+        }
+        
+        .progress-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--bg-page);
+            z-index: 1000;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-500) 0%, var(--primary-300) 100%);
+            width: 0%;
+            transition: width 300ms ease;
+        }
+        
+        .reference-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin: var(--spacing-sm) 0;
+        }
+        
+        .reference-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .reference-value {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-accent);
+            margin-bottom: var(--spacing-xs);
+        }
+        
+        .reference-desc {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Enhanced Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: var(--spacing-lg) var(--spacing-md);
+            }
+            
+            .header h1 {
+                font-size: 20px;
+            }
+            
+            .content-title {
+                font-size: 18px;
+            }
+            
+            .step-item {
+                padding-left: calc(var(--spacing-lg) + var(--spacing-sm));
+            }
+            
+            .step-item::before {
+                width: 20px;
+                height: 20px;
+                font-size: 10px;
+            }
+        }
+        
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .topic-card,
+            .component,
+            .demo-button {
+                transition: none;
+            }
+            
+            .fade-in,
+            .pulse {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Indicator -->
+    <div class="progress-indicator">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <div class="container">
+        <!-- Home Page -->
+        <div id="home-page" class="content-page active">
+            <div class="header">
+                <h1>Electrical & Instrumentation Fundamentals</h1>
+                <p>Professional training for electrical systems and control instrumentation</p>
+            </div>
+            
+            <div class="topics-grid">
+                <div class="topic-card" onclick="showPage('schematics')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 3h10v2H7v-2zm0 3h7v2H7v-2z"/>
+                    </svg>
+                    <div class="topic-title">Electrical Schematics</div>
+                    <div class="topic-description">P&ID, SLD, and loop diagrams with interactive examples</div>
+                </div>
+                
+                <div class="topic-card" onclick="showPage('wiring')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <div class="topic-title">Control Wiring</div>
+                    <div class="topic-description">NO/NC contacts, relays, and interlocks</div>
+                </div>
+                
+                <div class="topic-card" onclick="showPage('sensors')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <div class="topic-title">Sensors & Transmitters</div>
+                    <div class="topic-description">4-20mA, 0-10V, RTD, thermocouples</div>
+                </div>
+                
+                <div class="topic-card" onclick="showPage('actuators')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <div class="topic-title">Actuators</div>
+                    <div class="topic-description">Motor starters, solenoid valves, dampers</div>
+                </div>
+                
+                <div class="topic-card" onclick="showPage('grounding')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 21h6v-2H9v2zm3-19L8.5 3.5 2 10v10h20V10l-6.5-6.5L12 2zM6 19v-6h12v6H6z"/>
+                    </svg>
+                    <div class="topic-title">Grounding & Shielding</div>
+                    <div class="topic-description">Proper installation techniques and standards</div>
+                </div>
+                
+                <div class="topic-card" onclick="showPage('safety')">
+                    <svg class="topic-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    <div class="topic-title">Safety Circuits</div>
+                    <div class="topic-description">E-stop, safety relays, interlocks</div>
+                </div>
+                
+                <!-- Quick Calculator Access -->
+                <div class="guide-section fade-in">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+                        </svg>
+                        Electrical Calculations
+                    </h4>
+                    <div class="calculation-box">
+                        <h4>Ohm's Law Calculator</h4>
+                        <div class="calc-formula">V = I × R</div>
+                        <div class="calc-input">
+                            <label>Voltage (V):</label>
+                            <input type="number" id="calcVoltage" value="24" step="0.1">
+                        </div>
+                        <div class="calc-input">
+                            <label>Current (A):</label>
+                            <input type="number" id="calcCurrent" value="2" step="0.01">
+                        </div>
+                        <div class="calc-input">
+                            <label>Resistance (Ω):</label>
+                            <input type="number" id="calcResistance" step="0.1">
+                        </div>
+                        <div style="display: flex; gap: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                            <button class="demo-button" onclick="calculateOhmsLaw('voltage')">Calculate V</button>
+                            <button class="demo-button" onclick="calculateOhmsLaw('current')">Calculate I</button>
+                            <button class="demo-button" onclick="calculateOhmsLaw('resistance')">Calculate R</button>
+                        </div>
+                        <div id="ohmsResult" class="calc-result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Electrical Schematics Page -->
+        <div id="schematics-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Electrical Schematics</h2>
+            
+            <!-- Introduction Guide -->
+            <div class="guide-section fade-in">
+                <h4 class="guide-title">
+                    <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Reading Schematics Master Guide
+                </h4>
+                <div class="step-by-step">
+                    <div class="step-item">
+                        <strong>Identify the symbols:</strong> Learn standard symbols for instruments, equipment, and connections
+                    </div>
+                    <div class="step-item">
+                        <strong>Follow the signal flow:</strong> Trace the path of electrical signals from source to destination
+                    </div>
+                    <div class="step-item">
+                        <strong>Understand the control logic:</strong> Analyze how instruments interact to maintain process conditions
+                    </div>
+                    <div class="step-item">
+                        <strong>Check safety interlocks:</strong> Identify emergency stops, alarms, and protective devices
+                    </div>
+                    <div class="step-item">
+                        <strong>Verify power sources:</strong> Confirm voltage levels, supply types, and backup systems
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pro Tips -->
+            <div class="tip-box">
+                <h5 class="tip-title">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 21h6v-2H9v2zm3-19L8.5 3.5 2 10v10h20V10l-6.5-6.5L12 2zM6 19v-6h12v6H6z"/>
+                    </svg>
+                    Pro Tips for Schematic Reading
+                </h5>
+                <ul class="feature-list">
+                    <li>Always start from the power source and work your way through the circuit</li>
+                    <li>Use a highlighter to trace different signal types (analog, digital, power)</li>
+                    <li>Look for standard symbols in the legend before reading complex diagrams</li>
+                    <li>Cross-reference with P&IDs to understand the process context</li>
+                    <li>Practice reading drawings from different manufacturers</li>
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h3>Piping & Instrumentation Diagram (P&ID)</h3>
+                <p>P&IDs show the process flow, instruments, and control loops in a facility. They use standardized symbols to represent equipment, piping, and instrumentation.</p>
+                
+                <div class="diagram-container">
+                    <div class="diagram-title">Example P&ID: Temperature Control Loop</div>
+                    <svg class="circuit-diagram" viewBox="0 0 400 300">
+                        <!-- Process Line -->
+                        <path d="M 50 150 Q 100 150 150 150" stroke="#A1A1AA" stroke-width="4" fill="none"/>
+                        
+                        <!-- Temperature Sensor -->
+                        <g class="component" onclick="showComponentInfo('Temperature Transmitter')">
+                            <circle cx="200" cy="150" r="15" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                            <text x="200" y="155" text-anchor="middle" fill="#E4E4E7" font-family="JetBrains Mono" font-size="10">TT</text>
+                            <text x="200" y="130" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">TEMP</text>
+                        </g>
+                        
+                        <!-- Control Valve -->
+                        <g class="component" onclick="showComponentInfo('Control Valve')">
+                            <rect x="250" y="140" width="20" height="20" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                            <text x="260" y="135" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">CV</text>
+                        </g>
+                        
+                        <!-- Controller -->
+                        <g class="component" onclick="showComponentInfo('Temperature Controller')">
+                            <rect x="300" y="100" width="60" height="40" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                            <text x="330" y="115" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">TIC</text>
+                            <text x="330" y="130" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">300°C</text>
+                        </g>
+                        
+                        <!-- Connection Lines -->
+                        <line x1="200" y1="150" x2="260" y2="150" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="270" y1="150" x2="300" y2="150" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="330" y1="140" x2="260" y2="120" stroke="#A1A1AA" stroke-width="1" stroke-dasharray="2,2"/>
+                        
+                        <!-- Labels -->
+                        <text x="100" y="140" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">PROCESS LINE</text>
+                        <text x="150" y="200" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">4-20mA Signal</text>
+                    </svg>
+                </div>
+                
+                <!-- Detailed P&ID Guide -->
+                <div class="advanced-features">
+                    <h4>P&ID Symbol Reference Guide</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                        <div class="reference-card">
+                            <div class="reference-title">Temperature Instruments</div>
+                            <div class="reference-value">TT = Temperature Transmitter</div>
+                            <div class="reference-value">TE = Temperature Element</div>
+                            <div class="reference-desc">Measures process temperature</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Control Elements</div>
+                            <div class="reference-value">CV = Control Valve</div>
+                            <div class="reference-value">FCV = Flow Control Valve</div>
+                            <div class="reference-desc">Final control elements</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Controllers</div>
+                            <div class="reference-value">TIC = Temperature Indicator Controller</div>
+                            <div class="reference-value">FIC = Flow Indicator Controller</div>
+                            <div class="reference-desc">Process control devices</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Signals</div>
+                            <div class="reference-value">━━━ = Process Line</div>
+                            <div class="reference-value">- - - = Instrument Signal</div>
+                            <div class="reference-desc">Connection types</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- P&ID Troubleshooting -->
+                <div class="troubleshooting">
+                    <div class="troubleshooting-header">Common P&ID Reading Problems & Solutions</div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Can't identify component symbols</div>
+                        <div class="trouble-solution">✅ Solution: Always check the drawing legend first. Use ISA (Instrument Society of America) standards for standardized symbols.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Signal paths don't make logical sense</div>
+                        <div class="trouble-solution">✅ Solution: Verify you're reading the correct loop. Check if it's a cascade or feedforward control strategy.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Multiple controllers for same variable</div>
+                        <div class="trouble-solution">✅ Solution: Look for master/slave relationships. The primary controller sets the setpoint for secondary controllers.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Single Line Diagram (SLD)</h3>
+                <p>SLDs represent the electrical power system using single lines to show the flow of electrical power through various components.</p>
+                
+                <!-- SLD Guide -->
+                <div class="guide-section">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        SLD Reading Strategy
+                    </h4>
+                    <div class="step-by-step">
+                        <div class="step-item">
+                            <strong>Identify the voltage levels:</strong> Note transformers, switchgear, and distribution panels
+                        </div>
+                        <div class="step-item">
+                            <strong>Trace power flow:</strong> Follow from utility connection through transformers to loads
+                        </div>
+                        <div class="step-item">
+                            <strong>Locate protection devices:</strong> Find circuit breakers, fuses, and protective relays
+                        </div>
+                        <div class="step-item">
+                            <strong>Note control systems:</strong> Identify starters, contactors, and control circuits
+                        </div>
+                        <div class="step-item">
+                            <strong>Check grounding:</strong> Verify equipment grounding and system neutral connections
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Advanced SLD Diagram -->
+                <div class="diagram-container">
+                    <div class="diagram-title">Complete Power Distribution SLD</div>
+                    <svg class="circuit-diagram" viewBox="0 0 500 400">
+                        <!-- Utility Supply -->
+                        <text x="250" y="30" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">UTILITY 13.2kV</text>
+                        <line x1="250" y1="40" x2="250" y2="80" stroke="#A1A1AA" stroke-width="3"/>
+                        
+                        <!-- Transformer -->
+                        <ellipse cx="250" cy="110" rx="30" ry="20" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="250" y="115" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">Tx</text>
+                        <text x="250" y="140" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">13.2kV/480V</text>
+                        
+                        <!-- Main Breaker -->
+                        <rect x="220" y="160" width="60" height="30" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="250" y="180" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">CB-1</text>
+                        
+                        <!-- Main Bus -->
+                        <line x1="100" y1="200" x2="400" y2="200" stroke="#A1A1AA" stroke-width="4"/>
+                        <text x="250" y="190" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">MAIN BUS 480V</text>
+                        
+                        <!-- Feeders -->
+                        <line x1="150" y1="200" x2="150" y2="250" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="250" y1="200" x2="250" y2="250" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="350" y1="200" x2="350" y2="250" stroke="#A1A1AA" stroke-width="2"/>
+                        
+                        <!-- Feeder Breakers -->
+                        <rect x="130" y="250" width="40" height="25" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="150" y="267" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">CB-2</text>
+                        
+                        <rect x="230" y="250" width="40" height="25" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="250" y="267" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">CB-3</text>
+                        
+                        <rect x="330" y="250" width="40" height="25" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="350" y="267" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">CB-4</text>
+                        
+                        <!-- Motors -->
+                        <circle cx="150" cy="310" r="15" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="150" y="315" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">M-1</text>
+                        
+                        <circle cx="250" cy="310" r="15" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="250" y="315" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">M-2</text>
+                        
+                        <circle cx="350" cy="310" r="15" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="350" y="315" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">M-3</text>
+                        
+                        <!-- Connections -->
+                        <line x1="150" y1="275" x2="150" y2="295" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="250" y1="275" x2="250" y2="295" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="350" y1="275" x2="350" y2="295" stroke="#A1A1AA" stroke-width="2"/>
+                        
+                        <!-- Grounding -->
+                        <line x1="250" y1="325" x2="250" y2="350" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="240" y1="350" x2="260" y2="350" stroke="#0891B2" stroke-width="3"/>
+                        <line x1="245" y1="355" x2="255" y2="355" stroke="#0891B2" stroke-width="2"/>
+                        <text x="270" y="355" fill="#0891B2" font-family="JetBrains Mono" font-size="8">GND</text>
+                    </svg>
+                </div>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Key SLD Components</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">Transformer Symbol</span>
+                        <span class="spec-value">⭘∿∿∿∿⭘</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Circuit Breaker</span>
+                        <span class="spec-value">CB</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Motor</span>
+                        <span class="spec-value">M</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Bus Bar</span>
+                        <span class="spec-value">━━━━━</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Disconnect Switch</span>
+                        <span class="spec-value">┤├</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Fuse</span>
+                        <span class="spec-value">▬▬</span>
+                    </div>
+                </div>
+                
+                <!-- SLD Calculation -->
+                <div class="calculation-box">
+                    <h4>Power System Calculations</h4>
+                    <div class="calc-formula">P = √3 × V × I × PF</div>
+                    <div style="font-size: 14px; color: var(--text-secondary); margin-top: var(--spacing-sm);">
+                        Where: P = Power (W), V = Voltage (V), I = Current (A), PF = Power Factor
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>Voltage:</label>
+                        <input type="number" id="voltage" value="480" step="0.1">
+                        <span>V</span>
+                    </div>
+                    <div class="calc-input">
+                        <label>Current:</label>
+                        <input type="number" id="current" value="100" step="0.1">
+                        <span>A</span>
+                    </div>
+                    <div class="calc-input">
+                        <label>Power Factor:</label>
+                        <input type="number" id="pf" value="0.9" step="0.01" min="0" max="1">
+                    </div>
+                    <button class="demo-button" onclick="calculatePower()" style="margin-top: var(--spacing-sm);">Calculate Power</button>
+                    <div id="powerResult" class="calc-result"></div>
+                </div>
+                
+                <!-- SLD Troubleshooting -->
+                <div class="troubleshooting">
+                    <div class="troubleshooting-header">Common SLD Interpretation Errors</div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Confusing single-phase vs three-phase components</div>
+                        <div class="trouble-solution">✅ Solution: Three-phase components are shown with three parallel lines. Single-phase shows one line.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Missing neutral or grounding connections</div>
+                        <div class="trouble-solution">✅ Solution: Look for ground symbols (⏚) and neutral connections. Often shown separately from phase conductors.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Can't determine fault current levels</div>
+                        <div class="trouble-solution">✅ Solution: Calculate using available fault current from utility and system impedance. Check with protection engineer.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Loop Diagrams</h3>
+                <p>Loop diagrams show the complete wiring connections for instrument loops, including power supplies, instruments, and their interconnections.</p>
+                
+                <!-- Loop Diagram Guide -->
+                <div class="guide-section">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Loop Diagram Reading Mastery
+                    </h4>
+                    <div class="step-by-step">
+                        <div class="step-item">
+                            <strong>Identify loop numbers:</strong> Each loop has a unique identifier (e.g., TIC-301, FIC-401)
+                        </div>
+                        <div class="step-item">
+                            <strong>Trace power supply:</strong> Follow from power source through loop components
+                        </div>
+                        <div class="step-item">
+                            <strong>Note signal types:</strong> 4-20mA, 0-10V, digital signals, pneumatic lines
+                        </div>
+                        <div class="step-item">
+                            <strong>Check interconnections:</strong> Verify jumper wires, terminal blocks, and connections
+                        </div>
+                        <div class="step-item">
+                            <strong>Verify instrument settings:</strong> Check calibration ranges and setpoints
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h4>Loop Components</h4>
+                    <ul class="feature-list">
+                        <li>Power supply (24V DC, 120V AC)</li>
+                        <li>Transmitters (4-20mA output)</li>
+                        <li>Controllers (PID, On/Off)</li>
+                        <li>Final control elements (valves, dampers)</li>
+                        <li>Signal conditioners and isolators</li>
+                    </ul>
+                </div>
+                
+                <!-- Advanced Loop Diagram -->
+                <div class="diagram-container">
+                    <div class="diagram-title">Complete Temperature Control Loop</div>
+                    <svg class="circuit-diagram" viewBox="0 0 600 400">
+                        <!-- Power Supply -->
+                        <rect x="50" y="50" width="80" height="60" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="90" y="75" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">24V DC</text>
+                        <text x="90" y="90" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">PS-301</text>
+                        
+                        <!-- Temperature Transmitter -->
+                        <rect x="180" y="40" width="100" height="80" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="230" y="65" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">TT-301</text>
+                        <text x="230" y="80" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Temperature</text>
+                        <text x="230" y="95" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Transmitter</text>
+                        
+                        <!-- Signal Conditioner -->
+                        <rect x="320" y="40" width="100" height="80" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="370" y="65" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">SC-301</text>
+                        <text x="370" y="80" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Signal</text>
+                        <text x="370" y="95" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Conditioner</text>
+                        
+                        <!-- Temperature Controller -->
+                        <rect x="460" y="40" width="100" height="80" fill="none" stroke="#0891B2" stroke-width="2" rx="5"/>
+                        <text x="510" y="65" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="10">TIC-301</text>
+                        <text x="510" y="80" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="8">Temperature</text>
+                        <text x="510" y="95" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="8">Controller</text>
+                        
+                        <!-- I/P Converter -->
+                        <rect x="320" y="160" width="100" height="60" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="370" y="185" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">I/P-301</text>
+                        <text x="370" y="200" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Current to</text>
+                        <text x="370" y="215" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Pressure</text>
+                        
+                        <!-- Control Valve -->
+                        <rect x="460" y="160" width="100" height="80" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="510" y="195" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">CV-301</text>
+                        <text x="510" y="210" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Control</text>
+                        <text x="510" y="225" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">Valve</text>
+                        
+                        <!-- Air Supply -->
+                        <rect x="50" y="200" width="80" height="60" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="90" y="225" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">AIR</text>
+                        <text x="90" y="240" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">20 PSI</text>
+                        
+                        <!-- Connection Lines -->
+                        <line x1="130" y1="80" x2="180" y2="80" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="280" y1="80" x2="320" y2="80" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="420" y1="80" x2="460" y2="80" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="510" y1="120" x2="510" y2="160" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="420" y1="190" x2="460" y2="190" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="90" y1="230" x2="370" y2="230" stroke="#A1A1AA" stroke-width="2" stroke-dasharray="2,2"/>
+                        
+                        <!-- Loop Number -->
+                        <text x="300" y="320" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="12">LOOP 301: TEMPERATURE CONTROL</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <!-- Reference Section -->
+            <div class="advanced-features">
+                <h4>📚 Quick Reference Guide</h4>
+                <div style="display: grid; grid-template-columns: 1fr; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                    <div class="reference-card">
+                        <div class="reference-title">Electrical Symbols</div>
+                        <div class="reference-value">L1, L2, L3 = Phase conductors</div>
+                        <div class="reference-value">N = Neutral conductor</div>
+                        <div class="reference-value">PE = Protective earth</div>
+                        <div class="reference-desc">Standard electrical connection symbols</div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-title">Instrument Symbols</div>
+                        <div class="reference-value">TT = Temperature transmitter</div>
+                        <div class="reference-value">PT = Pressure transmitter</div>
+                        <div class="reference-value">FT = Flow transmitter</div>
+                        <div class="reference-desc">ISA instrument identification standards</div>
+                    </div>
+                    <div class="reference-card">
+                        <div class="reference-title">Control Valve Symbols</div>
+                        <div class="reference-value">CV = Control valve</div>
+                        <div class="reference-value">FCV = Flow control valve</div>
+                        <div class="reference-value">PCV = Pressure control valve</div>
+                        <div class="reference-desc">Final control element identification</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Professional Tips -->
+            <div class="tip-box">
+                <h5 class="tip-title">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 21h6v-2H9v2zm3-19L8.5 3.5 2 10v10h20V10l-6.5-6.5L12 2zM6 19v-6h12v6H6z"/>
+                    </svg>
+                    Professional Best Practices
+                </h5>
+                <ul class="feature-list">
+                    <li>Always carry a multimeter and understand how to use it properly</li>
+                    <li>Document all modifications and changes to original schematics</li>
+                    <li>Use lockout/tagout procedures for all electrical work</li>
+                    <li>Understand the difference between PLC logic and hardwired safety</li>
+                    <li>Keep calibration records and follow manufacturer recommendations</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Control Wiring Page -->
+        <div id="wiring-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Control Wiring</h2>
+            
+            <div class="section">
+                <h3>Contact Types</h3>
+                <p>Control circuits use different contact types to manage the flow of current and create logical operations.</p>
+                
+                <!-- Contact Types Guide -->
+                <div class="guide-section">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        Contact Logic Fundamentals
+                    </h4>
+                    <div class="step-by-step">
+                        <div class="step-item">
+                            <strong>Normally Open (NO):</strong> Contact is open when coil is de-energized, closes when energized
+                        </div>
+                        <div class="step-item">
+                            <strong>Normally Closed (NC):</strong> Contact is closed when coil is de-energized, opens when energized
+                        </div>
+                        <div class="step-item">
+                            <strong>Contact rating:</strong> Never exceed current and voltage ratings of contacts
+                        </div>
+                        <div class="step-item">
+                            <strong>Contact bounce:</strong> Mechanical contacts bounce when closing, causing transient signals
+                        </div>
+                        <div class="step-item">
+                            <strong>Contact arrangement:</strong> Multiple contacts can be actuated by a single coil
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Interactive Demo -->
+                <div class="interactive-demo">
+                    <h4>Advanced Contact Logic Simulator</h4>
+                    <div class="demo-controls">
+                        <button class="demo-button" onclick="toggleNO()">Normally Open (NO)</button>
+                        <button class="demo-button" onclick="toggleNC()">Normally Closed (NC)</button>
+                        <button class="demo-button" onclick="resetContacts()">Reset All</button>
+                    </div>
+                    <div id="contact-status" style="text-align: center; margin-top: var(--spacing-md);">
+                        <span style="color: var(--text-secondary);">Click buttons above to see contact behavior</span>
+                    </div>
+                    
+                    <!-- Contact State Visualization -->
+                    <div style="margin-top: var(--spacing-lg);">
+                        <svg width="100%" height="150" viewBox="0 0 400 150">
+                            <!-- NO Contact -->
+                            <g id="no-contact" transform="translate(50, 25)">
+                                <text x="75" y="15" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">NO Contact</text>
+                                <line x1="20" y1="30" x2="40" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <line x1="60" y1="30" x2="80" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <line id="no-contact-line" x1="40" y1="30" x2="60" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <circle id="no-coil-indicator" cx="50" cy="60" r="8" fill="#262626" stroke="#A1A1AA" stroke-width="2"/>
+                                <text x="50" y="85" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">Coil Status</text>
+                            </g>
+                            
+                            <!-- NC Contact -->
+                            <g id="nc-contact" transform="translate(250, 25)">
+                                <text x="75" y="15" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">NC Contact</text>
+                                <line x1="20" y1="30" x2="80" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <line x1="20" y1="30" x2="40" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <line x1="60" y1="30" x2="80" y2="30" stroke="#A1A1AA" stroke-width="2"/>
+                                <circle id="nc-coil-indicator" cx="50" cy="60" r="8" fill="#262626" stroke="#A1A1AA" stroke-width="2"/>
+                                <text x="50" y="85" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">Coil Status</text>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Contact Applications -->
+                <div class="advanced-features">
+                    <h4>Common Control Circuit Applications</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                        <div class="reference-card">
+                            <div class="reference-title">Start/Stop Circuit</div>
+                            <div class="reference-desc">Momentary Start button (NO) and Stop button (NC) in series with holding contact</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Interlock Logic</div>
+                            <div class="reference-desc">NO contacts for permissive conditions, NC contacts for safety interlocks</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Alarm Circuits</div>
+                            <div class="reference-desc">Alarm condition closes NO contact to energize alarm horn and light</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">Sequence Control</div>
+                            <div class="reference-desc">Timer contacts and step contacts control equipment sequencing</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Warning -->
+                <div class="warning-box">
+                    <h5 class="tip-title">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        Critical Contact Safety
+                    </h5>
+                    <ul class="feature-list">
+                        <li>Always de-energize circuits before working on contacts</li>
+                        <li>Use proper personal protective equipment (PPE)</li>
+                        <li>Verify zero energy state before maintenance</li>
+                        <li>Never exceed contact ratings - use contactors for high currents</li>
+                        <li>Check contact condition regularly - replace worn contacts</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Relay Logic</h3>
+                <p>Relays use electromagnetic principles to control high-power circuits with low-power signals.</p>
+                
+                <div class="safety-block">
+                    <h4>
+                        <svg class="safety-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Relay Operation
+                    </h4>
+                    <p>When the coil is energized, the armature moves, changing the state of all associated contacts simultaneously.</p>
+                </div>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Contact Ratings</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">Maximum Voltage</span>
+                        <span class="spec-value">250V AC / 30V DC</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Maximum Current</span>
+                        <span class="spec-value">10A (resistive)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Coil Voltage</span>
+                        <span class="spec-value">24V DC, 120V AC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Interlocks</h3>
+                <p>Interlocks are safety mechanisms that prevent equipment from operating under unsafe conditions.</p>
+                
+                <div class="interactive-demo">
+                    <h4>Common Interlock Types</h4>
+                    <ul class="feature-list">
+                        <li>Door interlocks - Prevent operation when access doors are open</li>
+                        <li>Pressure interlocks - Require minimum pressure before starting</li>
+                        <li>Temperature interlocks - Ensure safe operating temperature range</li>
+                        <li>Sequential interlocks - Control the order of equipment startup</li>
+                        <li>Emergency stop interlocks - Immediate shutdown capability</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sensors & Transmitters Page -->
+        <div id="sensors-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Sensors & Transmitters</h2>
+            
+            <div class="section">
+                <h3>4-20 mA Current Loop</h3>
+                <p>The 4-20mA current loop is the industry standard for industrial instrumentation, providing reliable signal transmission over long distances.</p>
+                
+                <!-- Current Loop Guide -->
+                <div class="guide-section">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                        4-20mA Loop Mastery Guide
+                    </h4>
+                    <div class="step-by-step">
+                        <div class="step-item">
+                            <strong>Live zero principle:</strong> 4mA represents zero measurement, providing fault detection capability
+                        </div>
+                        <div class="step-item">
+                            <strong>Current sourcing:</strong> Transmitter provides the current, load is connected in series
+                        </div>
+                        <div class="step-item">
+                            <strong>Loop resistance:</strong> Total loop resistance must not exceed transmitter's capability
+                        </div>
+                        <div class="step-item">
+                            <strong>Shielding requirements:</strong> Use twisted pair cables to minimize noise interference
+                        </div>
+                        <div class="step-item">
+                            <strong>Loop testing:</strong> Use loop calibrators to verify current output and loop integrity
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pro Tips -->
+                <div class="tip-box">
+                    <h5 class="tip-title">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M9 21h6v-2H9v2zm3-19L8.5 3.5 2 10v10h20V10l-6.5-6.5L12 2zM6 19v-6h12v6H6z"/>
+                        </svg>
+                        Expert Tips for Current Loops
+                    </h5>
+                    <ul class="feature-list">
+                        <li>Always verify loop power supply voltage meets transmitter requirements</li>
+                        <li>Check maximum loop resistance: (Supply V - Transmitter Min V) / 0.02A</li>
+                        <li>Use barrier isolators in hazardous areas to prevent explosion risks</li>
+                        <li>Install suppressors across inductive loads to prevent voltage spikes</li>
+                        <li>Ground cable shields at ONE END only to prevent ground loops</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-container">
+                    <div class="diagram-title">4-20mA Current Loop</div>
+                    <svg class="circuit-diagram" viewBox="0 0 400 200">
+                        <!-- Power Supply -->
+                        <rect x="50" y="80" width="60" height="40" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="80" y="105" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">24V DC</text>
+                        
+                        <!-- Transmitter -->
+                        <rect x="150" y="80" width="80" height="40" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="190" y="105" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">TRANSMITTER</text>
+                        
+                        <!-- Controller -->
+                        <rect x="270" y="80" width="80" height="40" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="310" y="105" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">CONTROLLER</text>
+                        
+                        <!-- Current Loop -->
+                        <path d="M 80 100 L 150 100 L 150 140 L 270 140 L 270 100 L 310 100 L 310 150 L 80 150 Z" 
+                              stroke="#0891B2" stroke-width="3" fill="none"/>
+                        <text x="200" y="170" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="12">4-20mA</text>
+                    </svg>
+                </div>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Current Loop Specifications</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">Live Zero</span>
+                        <span class="spec-value">4mA (Fault Detection)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Full Scale</span>
+                        <span class="spec-value">20mA (100%)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Maximum Distance</span>
+                        <span class="spec-value">1000m (with proper cable)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Supply Voltage</span>
+                        <span class="spec-value">24V DC typical</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Temperature Sensors</h3>
+                
+                <div class="interactive-demo">
+                    <h4>RTD (Resistance Temperature Detector)</h4>
+                    <ul class="feature-list">
+                        <li>Principle: Resistance change with temperature</li>
+                        <li>Standard: Pt100 (100Ω at 0°C)</li>
+                        <li>Range: -200°C to +850°C</li>
+                        <li>Accuracy: ±0.1°C (Class A)</li>
+                        <li>Linear response, stable long-term</li>
+                    </ul>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h4>Thermocouples</h4>
+                    <ul class="feature-list">
+                        <li>Principle: Seebeck effect (voltage generation)</li>
+                        <li>Types: K, J, T, E, N, R, S, B</li>
+                        <li>Range: -270°C to +1800°C</li>
+                        <li>Fast response, rugged construction</li>
+                        <li>Requires cold junction compensation</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="safety-block critical">
+                <h4>
+                    <svg class="safety-icon" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                    </svg>
+                    Sensor Installation Safety
+                </h4>
+                <p>Always verify sensor ratings match application requirements. Improper installation can result in measurement errors, equipment damage, or safety hazards.</p>
+            </div>
+        </div>
+        
+        <!-- Actuators Page -->
+        <div id="actuators-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Actuators</h2>
+            
+            <div class="section">
+                <h3>Motor Starters</h3>
+                <p>Motor starters provide controlled starting and protection for electric motors in industrial applications.</p>
+                
+                <div class="diagram-container">
+                    <div class="diagram-title">DOL (Direct On Line) Starter</div>
+                    <svg class="circuit-diagram" viewBox="0 0 400 250">
+                        <!-- Power Supply -->
+                        <line x1="50" y1="50" x2="150" y2="50" stroke="#A1A1AA" stroke-width="3"/>
+                        <text x="100" y="40" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">L1</text>
+                        
+                        <line x1="50" y1="100" x2="150" y2="100" stroke="#A1A1AA" stroke-width="3"/>
+                        <text x="100" y="90" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">L2</text>
+                        
+                        <line x1="50" y1="150" x2="150" y2="150" stroke="#A1A1AA" stroke-width="3"/>
+                        <text x="100" y="140" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">L3</text>
+                        
+                        <!-- Contactor -->
+                        <rect x="150" y="80" width="60" height="90" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="180" y="75" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">KM</text>
+                        
+                        <!-- Motor -->
+                        <circle cx="280" cy="100" r="30" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="280" y="105" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">M</text>
+                        
+                        <!-- Connections -->
+                        <line x1="210" y1="85" x2="250" y2="85" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="210" y1="100" x2="250" y2="100" stroke="#A1A1AA" stroke-width="2"/>
+                        <line x1="210" y1="165" x2="250" y2="115" stroke="#A1A1AA" stroke-width="2"/>
+                        
+                        <!-- Control Circuit -->
+                        <line x1="50" y1="200" x2="100" y2="200" stroke="#0891B2" stroke-width="2"/>
+                        <rect x="100" y="190" width="20" height="20" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="110" y="200" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">STOP</text>
+                        
+                        <line x1="120" y1="200" x2="160" y2="200" stroke="#0891B2" stroke-width="2"/>
+                        <rect x="160" y="190" width="20" height="20" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="170" y="200" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="8">START</text>
+                        
+                        <line x1="180" y1="200" x2="210" y2="200" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="210" y1="200" x2="210" y2="170" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="210" y1="150" x2="210" y2="100" stroke="#0891B2" stroke-width="1" stroke-dasharray="2,2"/>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Solenoid Valves</h3>
+                <p>Solenoid valves use electromagnetic force to control fluid flow in pneumatic and hydraulic systems.</p>
+                
+                <div class="interactive-demo">
+                    <h4>2/2 Way Solenoid Valve Operation</h4>
+                    <div class="demo-controls">
+                        <button class="demo-button" onclick="toggleSolenoid()">Toggle Solenoid</button>
+                    </div>
+                    <div id="solenoid-status" style="text-align: center; margin-top: var(--spacing-md);">
+                        <span style="color: var(--text-secondary);">Current State: De-energized (Closed)</span>
+                    </div>
+                </div>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Solenoid Valve Types</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">2/2 Way (NC)</span>
+                        <span class="spec-value">Closed when de-energized</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">2/2 Way (NO)</span>
+                        <span class="spec-value">Open when de-energized</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">3/2 Way</span>
+                        <span class="spec-value">Switching application</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Coil Voltage</span>
+                        <span class="spec-value">24V DC, 120V AC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Dampers & Actuators</h3>
+                <p>Damper actuators control airflow in HVAC and process control applications.</p>
+                
+                <div class="interactive-demo">
+                    <h4>Actuator Types</h4>
+                    <ul class="feature-list">
+                        <li>Electric actuators - Precise positioning, programmable</li>
+                        <li>Pneumatic actuators - Fast response, explosion-proof</li>
+                        <li>Hydraulic actuators - High force applications</li>
+                        <li>Manual actuators - Emergency override capability</li>
+                        <li>Spring-return actuators - Fail-safe positioning</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Grounding & Shielding Page -->
+        <div id="grounding-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Grounding & Shielding</h2>
+            
+            <div class="section">
+                <h3>Proper Grounding Techniques</h3>
+                <p>Grounding provides a reference point for electrical systems and protects against electrical faults and lightning strikes.</p>
+                
+                <div class="safety-block critical">
+                    <h4>
+                        <svg class="safety-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        Critical Safety Requirement
+                    </h4>
+                    <p>All metallic enclosures and exposed conductive parts must be properly grounded to prevent electric shock hazards.</p>
+                </div>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Grounding System Components</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">Grounding Electrode</span>
+                        <span class="spec-value">Ground Rod/Plate</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Main Grounding Conductor</span>
+                        <span class="spec-value">Bare Copper #6 AWG</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Equipment Grounding</span>
+                        <span class="spec-value">Green Insulated Wire</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Maximum Resistance</span>
+                        <span class="spec-value">25Ω (NEC Standard)</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Cable Shielding</h3>
+                <p>Shielding protects sensitive circuits from electromagnetic interference (EMI) and radio frequency interference (RFI).</p>
+                
+                <div class="interactive-demo">
+                    <h4>Shielding Types</h4>
+                    <ul class="feature-list">
+                        <li>Foil shielding - Aluminum foil with drain wire</li>
+                        <li>Braid shielding - Copper wire mesh construction</li>
+                        <li>Combination shield - Foil + braid for maximum protection</li>
+                        <li>Single point grounding - Prevent ground loops</li>
+                        <li>Continuous shielding - No breaks in shield coverage</li>
+                    </ul>
+                </div>
+                
+                <div class="diagram-container">
+                    <div class="diagram-title">Proper Shield Grounding</div>
+                    <svg class="circuit-diagram" viewBox="0 0 400 150">
+                        <!-- Cable Shield -->
+                        <rect x="50" y="60" width="300" height="30" fill="#141414" stroke="#A1A1AA" stroke-width="1"/>
+                        <text x="200" y="80" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">SHIELDED CABLE</text>
+                        
+                        <!-- Shield Connection -->
+                        <line x1="350" y1="75" x2="380" y2="75" stroke="#0891B2" stroke-width="2"/>
+                        <rect x="380" y="70" width="15" height="10" fill="#0891B2"/>
+                        <text x="387.5" y="65" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="8">GND</text>
+                        
+                        <!-- Single Point Note -->
+                        <text x="200" y="120" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">Single Point Grounding to Prevent Ground Loops</text>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Earthing Standards</h3>
+                <p>International standards ensure consistent and safe grounding practices across different regions and industries.</p>
+                
+                <div class="interactive-demo">
+                    <h4>Common Standards</h4>
+                    <ul class="feature-list">
+                        <li>IEC 60364 - International Electrotechnical Commission</li>
+                        <li>NFPA 70 (NEC) - National Electrical Code (USA)</li>
+                        <li>BS 7671 - British Standard (UK)</li>
+                        <li>AS/NZS 3000 - Australian/New Zealand Standard</li>
+                        <li>IEEE 80 - Guide for Safety in AC Substation Grounding</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Safety Circuits Page -->
+        <div id="safety-page" class="content-page">
+            <button class="back-button" onclick="showPage('home')">
+                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                </svg>
+                Back to Topics
+            </button>
+            
+            <h2 class="content-title">Safety Circuits</h2>
+            
+            <div class="section">
+                <h3>Emergency Stop (E-Stop)</h3>
+                <p>E-stop circuits provide immediate shutdown capability for equipment in emergency situations.</p>
+                
+                <!-- E-Stop Guide -->
+                <div class="guide-section">
+                    <h4 class="guide-title">
+                        <svg class="guide-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        E-Stop Circuit Design Guide
+                    </h4>
+                    <div class="step-by-step">
+                        <div class="step-item">
+                            <strong>Hardwired design:</strong> E-stop must be hardwired, cannot rely on software or PLC logic
+                        </div>
+                        <div class="step-item">
+                            <strong>Red mushroom buttons:</strong> Use positive-break contacts and mechanical latching
+                        </div>
+                        <div class="step-item">
+                            <strong>Circuit interruption:</strong> Must physically break power circuit, not just send signal
+                        </div>
+                        <div class="step-item">
+                            <strong>Reset requirement:</strong> Manual reset after E-stop activation, no automatic restart
+                        </div>
+                        <div class="step-item">
+                            <strong>Multiple E-stops:</strong> Install E-stops at all operator stations and access points
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="safety-block critical">
+                    <h4>
+                        <svg class="safety-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                        </svg>
+                        Critical Safety Function
+                    </h4>
+                    <p>E-stop circuits must be hardwired, independent of the main control system, and use proven safety components.</p>
+                </div>
+                
+                <!-- Enhanced E-Stop Circuit -->
+                <div class="diagram-container">
+                    <div class="diagram-title">E-Stop Safety Circuit with Safety Relay</div>
+                    <svg class="circuit-diagram" viewBox="0 0 500 300">
+                        <!-- E-Stop Buttons -->
+                        <rect x="50" y="50" width="60" height="40" fill="none" stroke="#EF4444" stroke-width="3" rx="5"/>
+                        <text x="80" y="75" text-anchor="middle" fill="#EF4444" font-family="JetBrains Mono" font-size="10">E-STOP 1</text>
+                        
+                        <rect x="150" y="50" width="60" height="40" fill="none" stroke="#EF4444" stroke-width="3" rx="5"/>
+                        <text x="180" y="75" text-anchor="middle" fill="#EF4444" font-family="JetBrains Mono" font-size="10">E-STOP 2</text>
+                        
+                        <!-- Safety Relay -->
+                        <rect x="100" y="120" width="80" height="60" fill="none" stroke="#0891B2" stroke-width="2" rx="5"/>
+                        <text x="140" y="145" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="10">SAFETY</text>
+                        <text x="140" y="160" text-anchor="middle" fill="#0891B2" font-family="JetBrains Mono" font-size="10">RELAY</text>
+                        
+                        <!-- Main Contactor -->
+                        <rect x="250" y="120" width="80" height="60" fill="none" stroke="#A1A1AA" stroke-width="2" rx="5"/>
+                        <text x="290" y="145" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">MAIN</text>
+                        <text x="290" y="160" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="10">CONTACTOR</text>
+                        
+                        <!-- Motor -->
+                        <circle cx="400" cy="150" r="25" fill="none" stroke="#A1A1AA" stroke-width="2"/>
+                        <text x="400" y="155" text-anchor="middle" fill="#A1A1AA" font-family="JetBrains Mono" font-size="12">MOTOR</text>
+                        
+                        <!-- Connections -->
+                        <line x1="80" y1="90" x2="140" y2="120" stroke="#EF4444" stroke-width="2"/>
+                        <line x1="180" y1="90" x2="140" y2="120" stroke="#EF4444" stroke-width="2"/>
+                        <line x1="140" y1="180" x2="250" y2="150" stroke="#0891B2" stroke-width="2"/>
+                        <line x1="330" y1="150" x2="375" y2="150" stroke="#A1A1AA" stroke-width="3"/>
+                        
+                        <!-- Safety Circuit Status -->
+                        <text x="250" y="250" text-anchor="middle" fill="#22C55E" font-family="JetBrains Mono" font-size="12">SAFETY CIRCUIT MONITORED</text>
+                    </svg>
+                </div>
+                
+                <div class="interactive-demo">
+                    <h4>E-Stop Circuit Logic</h4>
+                    <div class="demo-controls">
+                        <button class="demo-button" onclick="toggleEStop()">Toggle E-Stop</button>
+                        <button class="demo-button" onclick="resetCircuit()">Reset Circuit</button>
+                        <button class="demo-button" onclick="simulateFault()">Simulate Fault</button>
+                    </div>
+                    <div id="estop-status" style="text-align: center; margin-top: var(--spacing-md);">
+                        <span style="color: var(--success);">Circuit Status: OPERATIONAL</span>
+                    </div>
+                    
+                    <!-- E-Stop Sequence Guide -->
+                    <div style="margin-top: var(--spacing-lg); background-color: var(--bg-page); padding: var(--spacing-md); border-radius: 8px;">
+                        <h5 style="color: var(--text-primary); margin-bottom: var(--spacing-sm);">E-Stop Sequence:</h5>
+                        <ol style="color: var(--text-secondary); padding-left: var(--spacing-lg);">
+                            <li>Press any E-stop button</li>
+                            <li>Safety relay drops out</li>
+                            <li>Main contactor de-energizes</li>
+                            <li>Motor stops immediately</li>
+                            <li>Manual reset required to restart</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <!-- Safety Standards -->
+                <div class="advanced-features">
+                    <h4>Safety Standards & Regulations</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-top: var(--spacing-md);">
+                        <div class="reference-card">
+                            <div class="reference-title">IEC 60204-1</div>
+                            <div class="reference-desc">Safety of machinery - Electrical equipment</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">ISO 13850</div>
+                            <div class="reference-desc">Emergency stop - Principles</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">NFPA 79</div>
+                            <div class="reference-desc">Electrical standards for industrial machinery</div>
+                        </div>
+                        <div class="reference-card">
+                            <div class="reference-title">EN 60204-1</div>
+                            <div class="reference-desc">European standard for electrical equipment</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- E-Stop Troubleshooting -->
+                <div class="troubleshooting">
+                    <div class="troubleshooting-header">E-Stop System Troubleshooting</div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: E-stop doesn't stop equipment</div>
+                        <div class="trouble-solution">✅ Check E-stop button operation, safety relay wiring, and main contactor coil circuit. Verify hardwired connections.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Cannot reset after E-stop</div>
+                        <div class="trouble-solution">✅ Ensure all E-stop buttons are released, check safety relay reset circuit, verify auxiliary contacts close properly.</div>
+                    </div>
+                    <div class="troubleshooting-item">
+                        <div class="trouble-problem">❓ Problem: Intermittent operation</div>
+                        <div class="trouble-solution">✅ Inspect for loose connections, worn contacts, or damaged wires. Test with multimeter for continuity.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Safety Relays</h3>
+                <p>Safety relays provide monitored safety functions with built-in diagnostics and fault detection.</p>
+                
+                <div class="tech-specs">
+                    <h4 style="margin-bottom: var(--spacing-md);">Safety Relay Features</h4>
+                    <div class="spec-item">
+                        <span class="spec-label">Safety Category</span>
+                        <span class="spec-value">Up to PL e (SIL 3)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Self-Monitoring</span>
+                        <span class="spec-value">Cross-monitoring contacts</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Response Time</span>
+                        <span class="spec-value">&lt; 50ms</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Reset Function</span>
+                        <span class="spec-value">Manual/Auto-selectable</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h3>Functional Safety</h3>
+                <p>Functional safety ensures that safety-related systems perform their intended functions under defined conditions.</p>
+                
+                <div class="interactive-demo">
+                    <h4>Safety Integrity Levels (SIL)</h4>
+                    <ul class="feature-list">
+                        <li>SIL 1 - Basic safety functions, PFDavg 10⁻¹ to 10⁻²</li>
+                        <li>SIL 2 - Enhanced safety functions, PFDavg 10⁻² to 10⁻³</li>
+                        <li>SIL 3 - High demand safety functions, PFDavg 10⁻³ to 10⁻⁴</li>
+                        <li>SIL 4 - Extremely high safety, PFDavg 10⁻⁴ to 10⁻⁵</li>
+                        <li>Proof testing and maintenance required for all SIL levels</li>
+                    </ul>
+                </div>
+                
+                <div class="safety-block">
+                    <h4>
+                        <svg class="safety-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        Best Practices
+                    </h4>
+                    <p>Always follow manufacturer guidelines and international standards (IEC 61508, IEC 62061) when designing and implementing safety circuits.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Component Info Modal -->
+    <div id="component-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title" id="component-title">Component Name</h3>
+            <p class="modal-description" id="component-description">Component description will appear here</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div style="background-color: var(--bg-surface); padding: var(--spacing-xl) var(--spacing-lg); margin-top: var(--spacing-2xl); border-top: 1px solid var(--border-subtle);">
+        <div style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <h4 style="color: var(--text-primary); margin-bottom: var(--spacing-md);">Additional Resources</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+                <div class="reference-card">
+                    <div class="reference-title">ISA Standards</div>
+                    <div class="reference-desc">Instrument Society of America standards for instrumentation</div>
+                </div>
+                <div class="reference-card">
+                    <div class="reference-title">NEC Code</div>
+                    <div class="reference-desc">National Electrical Code for safe electrical installation</div>
+                </div>
+                <div class="reference-card">
+                    <div class="reference-title">IEC Standards</div>
+                    <div class="reference-desc">International Electrotechnical Commission standards</div>
+                </div>
+                <div class="reference-card">
+                    <div class="reference-title">OSHA Regulations</div>
+                    <div class="reference-desc">Occupational safety and health requirements</div>
+                </div>
+            </div>
+            <div style="color: var(--text-secondary); font-size: 14px;">
+                <p><strong>Disclaimer:</strong> This educational app is for learning purposes only. Always consult qualified professionals and follow local codes and standards for actual installations.</p>
+                <p style="margin-top: var(--spacing-sm);">© 2025 MiniMax Agent - Electrical & Instrumentation Fundamentals App</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Navigation
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.content-page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.add('active');
+        }
+        
+        // Component Information
+        function showComponentInfo(componentName) {
+            const descriptions = {
+                'Temperature Transmitter': 'Converts temperature measurement to 4-20mA signal. Typically calibrated for 0-100% of temperature range.',
+                'Control Valve': 'Final control element that adjusts process variable by changing flow rate. Actuated by pneumatic or electric signal.',
+                'Temperature Controller': 'PID controller that compares process variable with setpoint and outputs control signal to final element.'
+            };
+            
+            document.getElementById('component-title').textContent = componentName;
+            document.getElementById('component-description').textContent = descriptions[componentName] || 'Technical component details not available.';
+            
+            document.getElementById('component-modal').classList.add('active');
+        }
+        
+        // Close modal on background click
+        document.getElementById('component-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+        
+        // Interactive Demos
+        let contactState = {
+            no: false,
+            nc: true,
+            solenoid: false,
+            estop: false
+        };
+        
+        function toggleNO() {
+            contactState.no = !contactState.no;
+            const status = document.getElementById('contact-status');
+            const button = event.target;
+            const noContactLine = document.getElementById('no-contact-line');
+            const noCoilIndicator = document.getElementById('no-coil-indicator');
+            
+            if (contactState.no) {
+                status.innerHTML = '<span style="color: var(--success);">Normally Open Contact: CLOSED (Current Flows)</span>';
+                button.classList.add('active');
+                noContactLine.setAttribute('stroke', '#22C55E');
+                noContactLine.setAttribute('stroke-width', '4');
+                noCoilIndicator.setAttribute('fill', '#22C55E');
+            } else {
+                status.innerHTML = '<span style="color: var(--text-secondary);">Normally Open Contact: OPEN (No Current)</span>';
+                button.classList.remove('active');
+                noContactLine.setAttribute('stroke', '#A1A1AA');
+                noContactLine.setAttribute('stroke-width', '2');
+                noCoilIndicator.setAttribute('fill', '#262626');
+            }
+            updateContactVisualization();
+        }
+        
+        function toggleNC() {
+            contactState.nc = !contactState.nc;
+            const status = document.getElementById('contact-status');
+            const button = event.target;
+            const ncCoilIndicator = document.getElementById('nc-coil-indicator');
+            
+            if (!contactState.nc) {
+                status.innerHTML = '<span style="color: var(--danger);">Normally Closed Contact: OPEN (Current Stopped)</span>';
+                button.classList.add('active');
+                ncCoilIndicator.setAttribute('fill', '#EF4444');
+            } else {
+                status.innerHTML = '<span style="color: var(--success);">Normally Closed Contact: CLOSED (Current Flows)</span>';
+                button.classList.remove('active');
+                ncCoilIndicator.setAttribute('fill', '#22C55E');
+            }
+            updateContactVisualization();
+        }
+        
+        function resetContacts() {
+            contactState.no = false;
+            contactState.nc = true;
+            
+            const status = document.getElementById('contact-status');
+            const noButton = document.querySelector('.demo-button[onclick="toggleNO()"]');
+            const ncButton = document.querySelector('.demo-button[onclick="toggleNC()"]');
+            const noContactLine = document.getElementById('no-contact-line');
+            const noCoilIndicator = document.getElementById('no-coil-indicator');
+            const ncCoilIndicator = document.getElementById('nc-coil-indicator');
+            
+            status.innerHTML = '<span style="color: var(--text-secondary);">Click buttons above to see contact behavior</span>';
+            noButton.classList.remove('active');
+            ncButton.classList.remove('active');
+            
+            // Reset NO contact visualization
+            noContactLine.setAttribute('stroke', '#A1A1AA');
+            noContactLine.setAttribute('stroke-width', '2');
+            noCoilIndicator.setAttribute('fill', '#262626');
+            
+            // Reset NC contact visualization
+            ncCoilIndicator.setAttribute('fill', '#262626');
+            
+            updateContactVisualization();
+        }
+        
+        function updateContactVisualization() {
+            const noCoilIndicator = document.getElementById('no-coil-indicator');
+            const ncCoilIndicator = document.getElementById('nc-coil-indicator');
+            
+            // Update coil indicators
+            if (contactState.no) {
+                noCoilIndicator.setAttribute('fill', '#22C55E');
+            } else {
+                noCoilIndicator.setAttribute('fill', '#262626');
+            }
+            
+            if (contactState.nc) {
+                ncCoilIndicator.setAttribute('fill', '#22C55E');
+            } else {
+                ncCoilIndicator.setAttribute('fill', '#EF4444');
+            }
+        }
+        
+        function toggleSolenoid() {
+            contactState.solenoid = !contactState.solenoid;
+            const status = document.getElementById('solenoid-status');
+            const button = event.target;
+            
+            if (contactState.solenoid) {
+                status.innerHTML = '<span style="color: var(--success);">Current State: Energized (OPEN - Valve Open)</span>';
+                button.textContent = 'De-energize Solenoid';
+            } else {
+                status.innerHTML = '<span style="color: var(--text-secondary);">Current State: De-energized (Closed - Valve Closed)</span>';
+                button.textContent = 'Energize Solenoid';
+            }
+        }
+        
+        function toggleEStop() {
+            contactState.estop = !contactState.estop;
+            const status = document.getElementById('estop-status');
+            
+            if (contactState.estop) {
+                status.innerHTML = '<span style="color: var(--danger); font-weight: 600;">🚨 E-STOP ACTIVATED - EQUIPMENT STOPPED</span>';
+                // Add visual effect
+                document.body.style.animation = 'pulse 0.5s ease-in-out 3';
+                setTimeout(() => {
+                    document.body.style.animation = '';
+                }, 1500);
+            } else {
+                status.innerHTML = '<span style="color: var(--success);">Circuit Status: OPERATIONAL</span>';
+            }
+        }
+        
+        function resetCircuit() {
+            contactState.estop = false;
+            const status = document.getElementById('estop-status');
+            status.innerHTML = '<span style="color: var(--success);">✅ Circuit Status: OPERATIONAL - Safe to operate</span>';
+            
+            // Add reset animation
+            const button = event.target;
+            button.textContent = 'Reset Complete';
+            setTimeout(() => {
+                button.textContent = 'Reset Circuit';
+            }, 1000);
+        }
+        
+        function simulateFault() {
+            const status = document.getElementById('estop-status');
+            const faultTypes = [
+                { color: 'var(--danger)', message: '🔧 SAFETY RELAY FAULT - Manual inspection required' },
+                { color: 'var(--warning)', message: '⚠️ CONTACTOR WELDING DETECTED - Replace immediately' },
+                { color: 'var(--danger)', message: '🚨 GROUND FAULT - Check for insulation failure' },
+                { color: 'var(--warning)', message: '⚠️ OVERLOAD TRIP - Verify motor current' }
+            ];
+            
+            const randomFault = faultTypes[Math.floor(Math.random() * faultTypes.length)];
+            status.innerHTML = `<span style="color: ${randomFault.color}; font-weight: 600;">${randomFault.message}</span>`;
+            
+            // Reset after 3 seconds
+            setTimeout(() => {
+                status.innerHTML = '<span style="color: var(--text-secondary);">Click "Simulate Fault" to test fault detection</span>';
+            }, 3000);
+        }
+        
+        // Power Calculation Function
+        function calculatePower() {
+            const voltage = parseFloat(document.getElementById('voltage').value);
+            const current = parseFloat(document.getElementById('current').value);
+            const pf = parseFloat(document.getElementById('pf').value);
+            
+            if (voltage && current && pf && pf >= 0 && pf <= 1) {
+                const power = Math.sqrt(3) * voltage * current * pf;
+                const kW = power / 1000;
+                const kVA = (Math.sqrt(3) * voltage * current) / 1000;
+                
+                document.getElementById('powerResult').innerHTML = `
+                    <strong>Power:</strong> ${kW.toFixed(2)} kW<br>
+                    <strong>Apparent Power:</strong> ${kVA.toFixed(2)} kVA<br>
+                    <strong>Reactive Power:</strong> ${(Math.sqrt(kVA*kVA - kW*kW)).toFixed(2)} kVAR
+                `;
+            } else {
+                document.getElementById('powerResult').innerHTML = '<span style="color: var(--danger);">Please enter valid values</span>';
+            }
+        }
+        
+        // Progress tracking
+        function updateProgress() {
+            const pages = document.querySelectorAll('.content-page');
+            const activePage = document.querySelector('.content-page.active');
+            const pageIndex = Array.from(pages).indexOf(activePage);
+            const progress = ((pageIndex + 1) / pages.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        // Enhanced navigation with progress
+        const originalShowPage = showPage;
+        showPage = function(pageId) {
+            originalShowPage(pageId);
+            updateProgress();
+        };
+        
+        // Ohm's Law Calculator
+        function calculateOhmsLaw(calculate) {
+            const voltage = parseFloat(document.getElementById('calcVoltage').value);
+            const current = parseFloat(document.getElementById('calcCurrent').value);
+            const resistance = parseFloat(document.getElementById('calcResistance').value);
+            const result = document.getElementById('ohmsResult');
+            
+            let calculatedValue = 0;
+            let formula = '';
+            let unit = '';
+            
+            try {
+                switch(calculate) {
+                    case 'voltage':
+                        if (current && resistance) {
+                            calculatedValue = current * resistance;
+                            formula = `V = I × R = ${current} × ${resistance}`;
+                            unit = 'V';
+                            document.getElementById('calcVoltage').value = calculatedValue.toFixed(2);
+                        } else {
+                            throw new Error('Please enter both current and resistance');
+                        }
+                        break;
+                        
+                    case 'current':
+                        if (voltage && resistance) {
+                            calculatedValue = voltage / resistance;
+                            formula = `I = V ÷ R = ${voltage} ÷ ${resistance}`;
+                            unit = 'A';
+                            document.getElementById('calcCurrent').value = calculatedValue.toFixed(3);
+                        } else {
+                            throw new Error('Please enter both voltage and resistance');
+                        }
+                        break;
+                        
+                    case 'resistance':
+                        if (voltage && current) {
+                            calculatedValue = voltage / current;
+                            formula = `R = V ÷ I = ${voltage} ÷ ${current}`;
+                            unit = 'Ω';
+                            document.getElementById('calcResistance').value = calculatedValue.toFixed(2);
+                        } else {
+                            throw new Error('Please enter both voltage and current');
+                        }
+                        break;
+                }
+                
+                result.innerHTML = `<strong>Result:</strong> ${calculatedValue.toFixed(3)} ${unit}<br><strong>Formula:</strong> ${formula}`;
+                result.style.color = 'var(--success)';
+                
+            } catch (error) {
+                result.innerHTML = `<span style="color: var(--danger);">Error: ${error.message}</span>`;
+            }
+        }
+        
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registered successfully:', registration.scope);
+                        
+                        // Check for updates
+                        registration.addEventListener('updatefound', () => {
+                            const newWorker = registration.installing;
+                            newWorker.addEventListener('statechange', () => {
+                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    // New content available, show update notification
+                                    showUpdateNotification();
+                                }
+                            });
+                        });
+                    })
+                    .catch(error => {
+                        console.log('Service Worker registration failed:', error);
+                    });
+            });
+            
+            // Listen for service worker messages
+            navigator.serviceWorker.addEventListener('message', event => {
+                if (event.data && event.data.type === 'UPDATE_AVAILABLE') {
+                    showUpdateNotification();
+                }
+            });
+        }
+        
+        // Show update notification
+        function showUpdateNotification() {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 20px;
+                right: 20px;
+                background: var(--primary-500);
+                color: white;
+                padding: 16px;
+                border-radius: 8px;
+                z-index: 10000;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+                animation: slideDown 0.3s ease-out;
+            `;
+            
+            notification.innerHTML = `
+                <span>New version available!</span>
+                <div>
+                    <button onclick="updateApp()" style="background: white; color: var(--primary-500); border: none; padding: 8px 16px; border-radius: 4px; margin-right: 8px; cursor: pointer;">Update</button>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: transparent; color: white; border: 1px solid white; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Later</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto-remove after 10 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 10000);
+        }
+        
+        // Update app function
+        function updateApp() {
+            if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+                navigator.serviceWorker.controller.postMessage({ type: 'SKIP_WAITING' });
+                window.location.reload();
+            }
+        }
+        
+        // Check if app is installed
+        function isAppInstalled() {
+            return window.matchMedia('(display-mode: standalone)').matches || 
+                   window.navigator.standalone === true;
+        }
+        
+        // Show install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show custom install button if not already installed
+            if (!isAppInstalled()) {
+                showInstallPrompt();
+            }
+        });
+        
+        function showInstallPrompt() {
+            const installPrompt = document.createElement('div');
+            installPrompt.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                background: var(--bg-surface);
+                border: 1px solid var(--border-subtle);
+                border-radius: 12px;
+                padding: 20px;
+                z-index: 10000;
+                text-align: center;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            `;
+            
+            installPrompt.innerHTML = `
+                <h4 style="color: var(--text-primary); margin-bottom: 12px;">Install E&I Fundamentals</h4>
+                <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 14px;">Install this app for offline access and a better experience</p>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                    <button onclick="installApp()" style="background: var(--primary-500); color: white; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 500;">Install</button>
+                    <button onclick="this.parentElement.parentElement.remove()" style="background: transparent; color: var(--text-secondary); border: 1px solid var(--border-subtle); padding: 12px 24px; border-radius: 8px; cursor: pointer;">Maybe Later</button>
+                </div>
+            `;
+            
+            document.body.appendChild(installPrompt);
+        }
+        
+        // Install app function
+        function installApp() {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        console.log('User accepted the install prompt');
+                    } else {
+                        console.log('User dismissed the install prompt');
+                    }
+                    deferredPrompt = null;
+                });
+                
+                const installPrompt = document.querySelector('[style*="Install E&I Fundamentals"]');
+                if (installPrompt) {
+                    installPrompt.remove();
+                }
+            }
+        }
+        
+        // Listen for successful installation
+        window.addEventListener('appinstalled', (evt) => {
+            console.log('PWA was installed');
+            const installPrompt = document.querySelector('[style*="Install E&I Fundamentals"]');
+            if (installPrompt) {
+                installPrompt.remove();
+            }
+        });
+        
+        // Offline/Online status indicator
+        function updateOnlineStatus() {
+            const status = document.getElementById('online-status') || createOnlineStatus();
+            if (navigator.onLine) {
+                status.innerHTML = '✅ Online';
+                status.style.background = 'var(--success)';
+            } else {
+                status.innerHTML = '📴 Offline';
+                status.style.background = 'var(--warning)';
+            }
+        }
+        
+        function createOnlineStatus() {
+            const status = document.createElement('div');
+            status.id = 'online-status';
+            status.style.cssText = `
+                position: fixed;
+                top: 10px;
+                right: 10px;
+                background: var(--success);
+                color: white;
+                padding: 8px 12px;
+                border-radius: 20px;
+                font-size: 12px;
+                z-index: 1000;
+                transition: all 0.3s ease;
+            `;
+            document.body.appendChild(status);
+            return status;
+        }
+        
+        // Initialize online status monitoring
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+            updateProgress();
+            updateOnlineStatus();
+            
+            // Add CSS animation for notifications
+            if (!document.getElementById('notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideDown {
+                        from { transform: translateY(-100%); opacity: 0; }
+                        to { transform: translateY(0); opacity: 1; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        });
+    </script>
+</body>
+</html>
